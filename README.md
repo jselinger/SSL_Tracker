@@ -10,10 +10,10 @@ JSelinger with AI
 
 
 
-<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/Screen1.png?raw=true" alt="App sample" >
-<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/Screen2.png?raw=true" alt="App sample" >
-<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/Screen3.png?raw=true" alt="App sample" >
-<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/Screen4.png?raw=true" alt="App sample" >
+<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/screen1.png?raw=true" alt="App sample" >
+<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/screen2.png?raw=true" alt="App sample" >
+<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/screen3.png?raw=true" alt="App sample" >
+<img src="https://github.com/jselinger/SSL_Tracker/blob/main/Sample/screen4.png?raw=true" alt="App sample" >
 
 
 
