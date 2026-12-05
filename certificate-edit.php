@@ -6,6 +6,7 @@ require_login();
 
 $id = (int)($_GET['id'] ?? 0);
 $cert = null;
+$servers = [];
 
 // Load existing certificate.
 if ($id) {
