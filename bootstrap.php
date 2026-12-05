@@ -66,11 +66,40 @@ function flash(string $message, string $type='success'): void { $_SESSION['flash
 function take_flash(): ?array { $f=$_SESSION['flash']??null; unset($_SESSION['flash']); return $f; }
 function send_mail(string $to, string $subject, string $body): bool {
     global $config;
-    $from = $config['app']['from_email'];
-    $name = $config['app']['from_name'];
-    $headers = "From: ".mb_encode_mimeheader($name)." <{$from}>\r\n";
-    $headers .= "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\n";
-    return mail($to, mb_encode_mimeheader($subject), $body, $headers);
+    try {
+        $smtp = $config['smtp'] ?? [];
+        if (empty($smtp['host']) || empty($smtp['username']) || empty($smtp['password'])) {
+            throw new RuntimeException('SMTP configuration is incomplete.');
+        }
+        foreach (['Exception', 'PHPMailer', 'SMTP'] as $file) {
+            $path = __DIR__ . '/PHPMailer/' . $file . '.php';
+            if (!is_file($path)) throw new RuntimeException('PHPMailer library is missing.');
+            require_once $path;
+        }
+        $encryption = $smtp['encryption'] ?? 'tls';
+        if (!in_array($encryption, ['tls', 'ssl'], true)) {
+            throw new RuntimeException('SMTP requires TLS or implicit TLS.');
+        }
+        $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+        $mail->isSMTP();
+        $mail->Host = $smtp['host'];
+        $mail->Port = (int)($smtp['port'] ?? 587);
+        $mail->SMTPAuth = true;
+        $mail->Username = $smtp['username'];
+        $mail->Password = $smtp['password'];
+        $mail->SMTPSecure = $encryption;
+        $mail->Timeout = (int)($smtp['timeout'] ?? 15);
+        $mail->CharSet = 'UTF-8';
+        $mail->setFrom($config['app']['from_email'], $config['app']['from_name']);
+        $mail->addAddress($to);
+        $mail->isHTML(false);
+        $mail->Subject = $subject;
+        $mail->Body = $body;
+        return $mail->send();
+    } catch (Throwable $e) {
+        error_log('SSL Tracker SMTP: ' . $e->getMessage());
+        return false;
+    }
 }
 function parse_certificate(string $pem): array {
     $cert = openssl_x509_read($pem);
