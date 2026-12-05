@@ -199,9 +199,7 @@ Security / production checklist
 
 \- Replace the sample cron token.
 
-\- Configure SPF/DKIM/DMARC and a reliable SMTP relay; PHP mail() depends on
-
-&#x20; the host's MTA.
+\- Configure SPF/DKIM/DMARC and a reliable SMTP relay; 
 
 \- Add rate limiting and password reset flows.
 
