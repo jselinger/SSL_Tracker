@@ -20,7 +20,7 @@ return [
         'session_name' => 'certtracker',
         // First account registered becomes administrator.
         'allow_registration' => true,
-        // Mail transport: PHP mail(). Configure your server's MTA.
+        // Sender must be authorized by your SMTP relay.
         'from_email' => 'certificates@example.com',
         'from_name' => 'Certificate Tracker',
         'central_mailbox' => 'it-alerts@example.com',
@@ -28,6 +28,14 @@ return [
         'cron_token' => 'CHANGE-THIS-TO-A-LONG-RANDOM-SECRET',
         // Local login is enabled now; this is an extension point for OIDC/SAML.
         'sso' => ['enabled' => false, 'issuer' => '', 'client_id' => '', 'client_secret' => ''],
+    ],
+    'smtp' => [
+        'host' => 'smtp.example.com',
+        'port' => 587,
+        'username' => 'certificates@example.com',
+        'password' => getenv('SSLT_SMTP_PASSWORD') ?: 'CHANGE_ME',
+        'encryption' => 'tls', // tls = STARTTLS; ssl = implicit TLS (465)
+        'timeout' => 15,
     ],
     'tenant_lookup' => [
         // Optional integration with LAN CAT. Set enabled=true after mapping columns.
