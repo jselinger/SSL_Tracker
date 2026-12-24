@@ -21,6 +21,7 @@ if (
 $central = $config['app']['central_mailbox'];
 $defaultThresholds = [90, 60, 30, 7, 5];
 $letsEncryptThresholds = [6, 5];
+$googleTrustThresholds = [7, 5];
 $today = new DateTimeImmutable('today');
 
 // Retrieve certificates that have not expired.
@@ -61,7 +62,7 @@ foreach ($certificates as $certificate) {
 	$expiration = new DateTimeImmutable($certificate['expires_at']);
 	$days = (int) $today->diff($expiration)->format('%r%a');
 
-	// Match Let's Encrypt regardless of case or apostrophe style.
+	// Match certificate authorities regardless of case or apostrophe style.
 	$caName = strtolower(trim((string) ($certificate['ca_name'] ?? '')));
 	$caName = str_replace('’', "'", $caName);
 
@@ -69,6 +70,8 @@ foreach ($certificates as $certificate) {
 
 	if (str_contains($caName, "let's encrypt")) {
 		$thresholds = $letsEncryptThresholds;
+	} elseif (str_contains($caName, 'google trust services')) {
+		$thresholds = $googleTrustThresholds;
 	}
 
 	if (!in_array($days, $thresholds, true)) {
